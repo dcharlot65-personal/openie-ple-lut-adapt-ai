@@ -93,7 +93,9 @@ class DeliverableGovernor:
     """Tracks on-disk deliverable creation and injects bounded V1 / wrap-up directives."""
 
     deliverable_paths: List[str]
-    v1_step_threshold: int = 28
+    workdir: str = "/filesystem"
+    marker_path: str = "/tmp/.ple_task_start"
+    v1_step_threshold: int = 24
     v1_time_fraction: float = 0.28
     wrap_up_sec: float = 420.0
     nudge_cooldown_steps: int = 10
@@ -102,14 +104,29 @@ class DeliverableGovernor:
     wrap_up_sent: bool = False
 
     def check_shell_command(self) -> Optional[str]:
-        """Return a safe read-only shell command reporting `OK:<path>` or `MISSING:<path>`."""
-        if not self.deliverable_paths:
-            return None
-        clauses = []
-        for p in self.deliverable_paths:
-            qp = shlex.quote(p)
-            clauses.append(f"if [ -s {qp} ]; then printf 'OK:%s\\n' {qp}; else printf 'MISSING:%s\\n' {qp}; fi")
-        return "; ".join(clauses)
+        """Return a safe read-only shell command reporting `OK:<path>` or `MISSING:<path>`.
+
+        When explicit `deliverable_paths` were extracted from the prompt, checks each file
+        with `test -s`. Otherwise falls back to a workspace sentinel checking whether any
+        non-cache regular file under `self.workdir` was created/modified since `self.marker_path`.
+        """
+        if self.deliverable_paths:
+            clauses = []
+            for p in self.deliverable_paths:
+                qp = shlex.quote(p)
+                clauses.append(
+                    f"if [ -s {qp} ]; then printf 'OK:%s\\n' {qp}; else printf 'MISSING:%s\\n' {qp}; fi"
+                )
+            return "; ".join(clauses)
+
+        qwd = shlex.quote(self.workdir or "/filesystem")
+        qmk = shlex.quote(self.marker_path)
+        return (
+            f"if [ -e {qmk} ]; then "
+            f"if find {qwd} -maxdepth 4 -type f -newer {qmk} -not -path '*/__pycache__/*' -not -name '*.pyc' 2>/dev/null | head -n 1 | grep -q .; "
+            f"then printf 'OK:workdir_modified\\n'; else printf 'MISSING:%s/deliverable_file\\n' {qwd}; fi; "
+            f"else printf 'OK:no_marker\\n'; fi"
+        )
 
     @staticmethod
     def parse_missing_from_output(shell_output: str) -> List[str]:

@@ -815,7 +815,7 @@ class Agent:
     # Each call asks for output_limit(): output_ceiling (MAX_OUTPUT_TOKENS,
     # lowered by shrink_output when the endpoint refuses that many), or less
     # when the context window has less room beside the prompt.
-    self.output_ceiling = int(os.environ.get("MAX_OUTPUT_TOKENS", "32000"))
+    self.output_ceiling = int(os.environ.get("MAX_OUTPUT_TOKENS", "65536"))
     self.context_window: int | None = None  # learned from a context-full error
     self.max_output = self.output_ceiling  # the limit the last call asked for
     # max_tokens once an endpoint refuses this one
@@ -844,9 +844,14 @@ class Agent:
     deliv_paths = extract_deliverable_paths(
         self.session.instruction, workdir=self.session.workdir
     )
+    try:
+      await self.session.exec("touch /tmp/.ple_task_start", 10)
+    except Exception:
+      pass
     governor = DeliverableGovernor(
         deliverable_paths=deliv_paths,
-        v1_step_threshold=28,
+        workdir=self.session.workdir,
+        v1_step_threshold=24,
         v1_time_fraction=0.28,
         wrap_up_sec=max(float(self.finish_margin) + 180.0, 420.0),
         nudge_cooldown_steps=10,
@@ -902,16 +907,39 @@ class Agent:
               ),
           })
           continue
-        if visible(reply.text) or nudges >= 2:
+        if visible(reply.text) or nudges >= 5:
           return text or self.session.final_message
         nudges += 1  # only consecutive empty turns end the run
-        self.messages.append({
-            "role": "user",
-            "content": (
-                "Continue the task; when it is done, answer with "
-                "your summary of the deliverables."
-            ),
-        })
+        if reply.finish == "length":
+          cur_eff = (self.effort.get("reasoning_effort") or "").lower()
+          next_eff = {"high": "medium", "medium": "low", "low": ""}.get(
+              cur_eff, ""
+          )
+          if cur_eff:
+            self.effort = (
+                {"reasoning_effort": next_eff} if next_eff else {}
+            )
+            await self.session.log(
+                f"governor: empty length turn at reasoning_effort={cur_eff}, "
+                f"stepping down to {next_eff or 'default'}"
+            )
+          self.messages.append({
+              "role": "user",
+              "content": (
+                  "Your internal reasoning hit the output token limit before"
+                  " emitting any tool call or text. Keep reasoning brief and"
+                  " immediately emit your next tool call or write the"
+                  " deliverable."
+              ),
+          })
+        else:
+          self.messages.append({
+              "role": "user",
+              "content": (
+                  "Continue the task; when it is done, answer with "
+                  "your summary of the deliverables."
+              ),
+          })
         continue
       nudges, head = 0, ""
       for call, args in zip(reply.calls.values(), arguments):
