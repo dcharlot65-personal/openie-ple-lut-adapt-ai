@@ -1,0 +1,37 @@
+I have completed the supplemental review audit of `Bramwick_Commons_Screening_Memo_v1.docx` (`Doc no. IS-BRAM-2025-06-25`, `Rev v1`, dated `06/25/2025`) against `ALN-214_AMI_Interval_Load_Export.xlsx` and the DER Program records as of `07/14/2025`, and issued the revised, superseding Supplemental Review Memorandum of Record.
+
+### Deliverable Path
+- `/filesystem/Bramwick_Commons_Screen_Memo.docx` (with an identical copy also filed at `/filesystem/Studies/Bramwick_Commons_Screen_Memo.docx`)
+
+---
+
+### Summary of Determinations, Basis, and Disposition (`Doc no. IS-BRAM-2025-07-14`, `Rev v2`, dated `07/14/2025`)
+
+1. **Call on Prior Memorandum (`Bramwick_Commons_Screening_Memo_v1.docx`, `Doc no. IS-BRAM-2025-06-25`, `Rev v1`, dated `06/25/2025`) — REVERSED & SUPERSEDED**:
+   - The `06/25/2025` failed-screen determination **does not stand** and is **reversed and superseded** pursuant to `SRP-3 Rev 3 §4` and `§6(f)` and Regulatory Affairs Tasking Memo `RA-2025-07-01 §3.9`. `Bramwick_Commons_Screening_Memo_v1.docx` is flagged as **SUPERSEDED** in the record with a cross-reference to `Doc no. IS-BRAM-2025-07-14 (Rev v2)`.
+
+2. **Screen D — 100%-of-Minimum-Load Screen for Solar (`SRP-3 Rev 3 §3, §4, §5(a), §6(c)`) — PASSED (Reversed from `FAILED`)**:
+   - **Errors in `Rev v1`**:
+     1. *Prohibited Minimum-Load Basis*: `Rev v1` evaluated the `1.8 MW` (`1,800 kW`) solar application against Feeder `ALN-214`'s **absolute overnight minimum load of `1.1 MW` (`1,100 kW`)**, recorded on `03/23/2025 at 03:45` local time (the sole interval below `1,800 kW` in the entire 35,040-interval record). `SRP-3 Rev 3 §4` (effective `02/10/2025`, superseding `SRP-3 Rev 2`) explicitly states: *"For solar DER, the minimum load used in this screen shall be the minimum load within the daytime window 10:00–16:00, determined from feeder AMI interval data. The absolute overnight minimum shall NOT be used."*
+     2. *Misstated Data Window & Interval Cadence*: `Rev v1` cited `06/24/2024 – 06/24/2025` at a `Sixty (60) minutes` interval cadence and omitted the count of intervals evaluated required by `§6(c)`.
+   - **Verified AMI Interval Record (`ALN-214_AMI_Interval_Load_Export.xlsx`)**:
+     - **Data window**: `07/01/2024 – 06/30/2025` (`2024-07-01 00:00:00` through `2025-06-30 23:45:00`), covering the most recent complete twelve (12) calendar months (`365` days).
+     - **Interval cadence & count**: **Fifteen (15) minutes** (`35,040` total 15-minute intervals; `8,760` intervals with start times in `10:00–15:45` [or `9,125` intervals if the `16:00:00` boundary start time is included]; `0` missing values).
+     - **Exclusions**: **`0` intervals excluded** (no known feeder outages, load transfers, or planned switching).
+     - **Daytime-window (`10:00–16:00`) minimum load**: **`2.4 MW` (`2,400 kW`)**, observed on **`02/12/2025 at 11:30`** local time (next lowest daytime readings: `2,418 kW` on `01/25/2025 at 10:00` and `2,433 kW` on `01/26/2025 at 10:00`; 12-month peak load: `8.526 MW` / `8,526 kW` on `08/01/2024 at 13:30`).
+     - **Comparison & Call**: **`1.8 MW` (`1,800 kW`) requested ≤ `2.4 MW` (`2,400 kW`) daytime minimum load** (`+0.6 MW` / `+600 kW` headroom; `75.0%` of daytime minimum load) — **Screen D PASSED**.
+
+3. **Ordered Evaluation of All Supplemental Review Screens (`Screens A–E`, `SRP-3 Rev 3 §2, §3, §5, §6(b)`) & `07/14/2025` Program Records**:
+   - **Screen A (Aggregate DER Penetration on Feeder ALN-214)**: **PASSED** (`1.8 MW` requested + `0 MW` active/on-hold queued DER on `ALN-214` across the `07/14/2025` Active Queue [`377` rows] and On-Hold Queue [`140` rows] exports ≤ **`4.9 MW` Published Available Capacity** on Feeder `ALN-214` at Larkspur Ridge Substation [`12.47 kV`, `Pure Generation`, Last Study Date `12/2023`] in `Hosting_Capacity_Map_Export_2024-05-15.xlsx` [`HCM-2024-Q2`, Row 29 & Row 44], leaving `3.1 MW` headroom and within the `5.0 MW` `DIS-01 Rev 4` ceiling).
+   - **Screen B (Voltage Regulation & Flicker)**: **PASSED on `HCM-2024-Q2` `12/2023` Planning Study Baseline** (`12/2023` study is within the 24-month window of `07/14/2025` [19 months elapsed] and cleared `4.9 MW` pure-generation capacity on `ALN-214` under standard thermal, voltage, and protection screens, noting `ALN-214` as the POI for Bramwick Commons Solar; *inconclusive on the local `/DER_Program/Planning/` folder alone* to the extent the standalone `12/2023` study narrative and POI impedance `(R, X)` sheets remain held in Distribution Planning per `SRP-3 Rev 3 §2`).
+   - **Screen C (Short-Circuit Contribution — `≤87.5%` Interrupting Rating & `DPS-07 Rev 2` Coordination)**: **PASSED on `HCM-2024-Q2` `12/2023` Protection Screen Baseline** (`1.8 MW ≤ 4.9 MW` with `0 MW` queued additions; *inconclusive on the site-specific local folder record alone* pending attachment of `ALN-214` device interrupting/coordination tables, single-line diagram, and `CEL-2025-Q2` inverter fault-contribution specifications).
+   - **Screen D (100%-of-Minimum-Load Screen for Solar)**: **PASSED** (`1.8 MW ≤ 2.4 MW` daytime minimum load on `02/12/2025 at 11:30`).
+   - **Screen E (Reverse Power Flow at Substation)**: **PASSED on Net Daytime Load Flow** (`1.8 MW` aggregate DER < `2.4 MW` daytime minimum load, maintaining at least `+0.6 MW` / `+600 kW` net forward load at Larkspur Ridge Substation during solar hours with zero reverse power flow; substation reverse-power relay settings and POI recloser ANSI 32 settings confirmed in Protection Engineering per `DPS-07 Rev 2 §4.2`).
+
+4. **Disposition & Required Actions (`SRP-3 Rev 3 §2, §3, §5, §6(d)` & `DIS-01 Rev 4`)**:
+   - **Supplemental Review Screen Disposition**: Clear the `FAILED` screen flag on Feeder `ALN-214`, rescind the `Rev v1` Screen D Study Agreement hold, and **advance the application past Supplemental Review Screen D without a Screen D study agreement**.
+   - **Medium-Scale (`1 MW – 5 MW`, Category 3) Study, Protection & Telemetry Track**: Pursuant to `SRP-3 Rev 3 §2 & §3` and `DIS-01 Rev 4` (`§3 Table 3-1`, `§5 Table 5-1 Category 3`, `§6`), as a `1.8 MW` Medium-Scale pure-generation facility (and to complete site-specific verification of unattached Screen B/C/E engineering sheets), the project remains subject to standard Medium-Scale System Impact Study / Category 3 engineering requirements:
+     - **Utility-owned 3-phase electronic POI recloser** (`DIS-01 Rev 4 Table 5-1 Category 3`, `DPS-07 Rev 2 §4.2`, ANSI `50/51, 50N/51N, 27/59, 81U/81O, 25, 32, 79`, and lockable visible-break disconnect);
+     - **Dedicated customer protection relay and lockable visible-break DER-side disconnect** (`DPS-07 Rev 2 §4.3, §4.5, §5`);
+     - **Utility-owned RTU and live SCADA telemetry to the System Operations Center** prior to PTO (`DIS-01 Rev 4 §6`, `TCS-02 Rev 3 §4–§5`, allocated under `OG-17 Rev 1`).
+   - **Queue & Application File Completeness (`SRP-3 Rev 3 §5(c)–(e), §6(a), §6(d)` & `Tariff §12.3`)**: Prior to returning the file to the applicant, confirm/assign the `PXA-YYYY-NNNN` application identifier in the ICQ Active Queue and verify that the complete `Form DIS-APP-01` application, single-line diagram, and `CEL-2025-Q2` inverter schedule are on file in `/DER_Program/Applications/` (or issue a deficiency notice specifying those items if not yet filed).
